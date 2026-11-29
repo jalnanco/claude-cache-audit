@@ -1,0 +1,15 @@
+20 assistant lines -> 19 API calls (duplicates dropped) in 5 chains (session x agent)
+session  agent    msg     written  reason
+sess-a   main     a1       20,000   first turn
+sess-a   main     a4       23,000 ! pause > TTL (7.5 min, ttl 5m)  (+26,450 units)
+sess-a   main     a7       20,500 ! prefix changed (1.0 min after last call)  (+23,575 units)
+sess-a   sub1     s1a      15,000   subagent start
+sess-a   sub2     s2a      15,000   subagent start
+sess-b   main     b1       30,000   first turn
+sess-b   main     b3       30,600 ! pause > TTL (65.0 min, ttl 1h)  (+58,140 units)
+sess-c   main     c1      150,000   first turn
+sess-c   main     c3       30,000   after compaction (auto, 1.2 min after last call)
+sess-c   main     c5       12,000   after compaction (manual, 71.0 min after last call)
+total cost: 669,292 units  |  avoidable rebuilds (!): 108,165 units = 16%
+total cost: 652,212 units  |  avoidable rebuilds (!): 111,870 units = 17%
+total cost: 669,292 units  |  avoidable rebuilds (!): 187,965 units = 28%
